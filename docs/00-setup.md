@@ -5,15 +5,8 @@
 Needs Docker Desktop, Python 3.12+, `make`, `zip`, `curl`.
 
 ```bash
-make env          # .env with random local passwords
-make venv         # Python test tools
-make up           # stand-in, SFTP, Prometheus, Grafana
-make test         # Python and Groovy tests
-make legacy-run   # one legacy ITK job, end to end
-make assess       # interface inventory
-make camel-e2e    # new side on Apache Camel, six behaviour checks
-make reconcile    # old vs new; NEW=BTP once the real flow runs
-make down
+make demo     # everything; see walkthrough.md
+make          # list all commands
 ```
 
 | Service | Address | Login |

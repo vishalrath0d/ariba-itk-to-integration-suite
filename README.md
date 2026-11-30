@@ -34,11 +34,12 @@ The redesigned upload runs on Apache Camel today; the target is SAP Cloud Integr
 | iFlows, API Management, Cloud Connector, deploy pipeline, tenant monitoring | **Written, not yet run**: SAP trials are offline |
 
 ## Quick start
+Needs Docker running, Python 3.12+, `make`.
 ```bash
-make env venv up test legacy-run assess
-make camel-e2e      # the new side
+make demo     # build, start, test, parallel run, then print where to verify
+make down
 ```
-Details: [setup](docs/00-setup.md).
+Step by step with expected results: [walkthrough](docs/walkthrough.md). Accounts and tenant setup: [setup](docs/00-setup.md).
 
 ## What is real and what is not
 | Item | |
@@ -53,4 +54,4 @@ Details: [setup](docs/00-setup.md).
 `legacy-itk/` old estate · `camel-runtime/` local new side · `ariba-stub/` stand-in · `connectivity/` SFTP · `integration/` build sheets, scripts, tests ·
 `api-management/` · `observability/` · `tools/` · `docs/` · `learning/` start at [00](learning/00-start-here.md)
 
-Docs: [setup](docs/00-setup.md) · [decisions](docs/architecture/decisions.md) · [cutover](docs/migration/cutover-runbook.md) · [inventory](docs/migration/interface-inventory.md)
+Docs: [walkthrough](docs/walkthrough.md) · [setup](docs/00-setup.md) · [decisions](docs/architecture/decisions.md) · [cutover](docs/migration/cutover-runbook.md) · [inventory](docs/migration/interface-inventory.md)

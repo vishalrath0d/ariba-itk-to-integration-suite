@@ -7,5 +7,5 @@ scrape_configs:
   - job_name: camel
     metrics_path: /observe/metrics
     static_configs: [{targets: ["camel:9876"]}]
-  - job_name: cpi-exporter   # only up with `make tenant-monitoring`
-    static_configs: [{targets: ["cpi-exporter:9400"]}]
+  - job_name: cpi-exporter   # appears only after `make tenant-monitoring`, so no false "down" target
+    dns_sd_configs: [{names: ["cpi-exporter"], type: A, port: 9400}]

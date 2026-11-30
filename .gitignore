@@ -3,6 +3,7 @@ refs/
 private/
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 service-key*.json
