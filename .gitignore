@@ -1,0 +1,14 @@
+# local-only material and secrets
+refs/
+private/
+.env
+.env.*
+*.pem
+*.key
+service-key*.json
+.DS_Store
+.venv/
+__pycache__/
+.pytest_cache/
+legacy-itk/data/
+connectivity/sftp/known_hosts

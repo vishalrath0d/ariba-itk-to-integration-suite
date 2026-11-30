@@ -1,0 +1,7 @@
+<JSONThreatProtection async="false" continueOnError="false" enabled="true" xmlns="http://www.sap.com/apimgmt">
+  <Source>request</Source>
+  <ContainerDepth>5</ContainerDepth>
+  <ObjectEntryCount>30</ObjectEntryCount>
+  <ArrayElementCount>200</ArrayElementCount>
+  <StringValueLength>1000</StringValueLength>
+</JSONThreatProtection>

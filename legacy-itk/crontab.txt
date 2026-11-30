@@ -1,0 +1,5 @@
+# m h dom mon dow  command   (ITK server, Asia/Kolkata)
+0 1 * * 1-6   cd /opt/itk && bin/aribafiletransfer.sh options/incremental-masterdata.sh
+0 2 * * 0     cd /opt/itk && bin/aribafiletransfer.sh options/full-masterdata.sh
+30 1 * * *    cd /opt/itk && bin/aribafiletransfer.sh options/budgets.sh
+0 3 * * 1     cd /opt/itk && bin/aribafiletransfer.sh options/sourcing-masterdata.sh

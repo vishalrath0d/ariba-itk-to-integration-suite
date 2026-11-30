@@ -1,0 +1,11 @@
+groups:
+  - name: integration
+    rules:
+      - alert: AribaUploadRejected
+        expr: sum(increase(ariba_uploads_total{status!="200"}[10m])) > 0
+        labels: {severity: warning}
+        annotations: {summary: "Uploads are being rejected"}
+      - alert: CloudIntegrationFailedMessages
+        expr: sum(cpi_messages{status="FAILED"}) > 0
+        labels: {severity: critical}
+        annotations: {summary: "Failed messages in Cloud Integration"}

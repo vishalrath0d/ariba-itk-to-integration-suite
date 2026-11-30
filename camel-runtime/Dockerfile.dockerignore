@@ -1,0 +1,5 @@
+**
+!camel-runtime/pom.xml
+!camel-runtime/src
+!integration/groovy
+!integration/tests/stubs

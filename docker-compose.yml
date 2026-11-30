@@ -1,0 +1,48 @@
+name: ariba-itk-migration
+services:
+  ariba-stub:
+    build: ./ariba-stub
+    environment:
+      ARIBA_SHARED_SECRET: ${ARIBA_SHARED_SECRET:?run make env}
+      ARIBA_REALM: nimbus-T
+    ports: ["127.0.0.1:8085:8080"]
+  sftp:
+    build: ./connectivity/sftp
+    environment:
+      SFTP_PASSWORD: ${SFTP_PASSWORD:?run make env}
+    ports: ["127.0.0.1:2222:22"]
+    volumes: [sftp-data:/home/itk]
+  camel:
+    build: {context: ., dockerfile: camel-runtime/Dockerfile}
+    profiles: [camel]
+    environment:
+      SFTP_PASSWORD: ${SFTP_PASSWORD:?run make env}
+      ARIBA_SHARED_SECRET: ${ARIBA_SHARED_SECRET:?run make env}
+    volumes:
+      - ./connectivity/sftp/known_hosts:/app/known_hosts:ro
+      - camel-state:/app/state
+    depends_on: [sftp, ariba-stub]
+    ports: ["127.0.0.1:9876:9876"]
+  prometheus:
+    image: prom/prometheus:v3.0.1
+    volumes: ["./observability/prometheus:/etc/prometheus:ro"]
+    ports: ["127.0.0.1:9095:9090"]
+  grafana:
+    image: grafana/grafana:11.4.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?run make env}
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["127.0.0.1:3300:3000"]
+  cpi-exporter:
+    profiles: [tenant]
+    build: ./observability/cpi-exporter
+    environment:
+      CPI_API_URL: ${CPI_API_URL:-}
+      CPI_TOKEN_URL: ${CPI_TOKEN_URL:-}
+      CPI_CLIENT_ID: ${CPI_CLIENT_ID:-}
+      CPI_CLIENT_SECRET: ${CPI_CLIENT_SECRET:-}
+volumes:
+  camel-state:
+  sftp-data:

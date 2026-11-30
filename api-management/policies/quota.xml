@@ -1,0 +1,8 @@
+<Quota async="false" continueOnError="false" enabled="true" xmlns="http://www.sap.com/apimgmt">
+  <Identifier ref="request.header.APIKey"/>
+  <Allow count="100"/>
+  <Interval>1</Interval>
+  <TimeUnit>hour</TimeUnit>
+  <Distributed>true</Distributed>
+  <Synchronous>true</Synchronous>
+</Quota>

@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 15s
+rule_files: [alerts.yml]
+scrape_configs:
+  - job_name: ariba-stub
+    static_configs: [{targets: ["ariba-stub:8080"]}]
+  - job_name: camel
+    metrics_path: /observe/metrics
+    static_configs: [{targets: ["camel:9876"]}]
+  - job_name: cpi-exporter   # only up with `make tenant-monitoring`
+    static_configs: [{targets: ["cpi-exporter:9400"]}]

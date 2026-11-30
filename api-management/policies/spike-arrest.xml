@@ -1,0 +1,4 @@
+<SpikeArrest async="false" continueOnError="false" enabled="true" xmlns="http://www.sap.com/apimgmt">
+  <Identifier ref="request.header.APIKey"/>
+  <Rate>5ps</Rate>
+</SpikeArrest>
