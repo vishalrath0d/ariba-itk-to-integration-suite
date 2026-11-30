@@ -1,0 +1,27 @@
+name: deploy
+on: {workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  flashpipe:
+    runs-on: ubuntu-latest
+    container: engswee/flashpipe:3.8.0
+    env:
+      FLASHPIPE_TMN_HOST: ${{ secrets.FLASHPIPE_TMN_HOST }}
+      FLASHPIPE_OAUTH_HOST: ${{ secrets.FLASHPIPE_OAUTH_HOST }}
+      FLASHPIPE_OAUTH_CLIENTID: ${{ secrets.FLASHPIPE_OAUTH_CLIENTID }}
+      FLASHPIPE_OAUTH_CLIENTSECRET: ${{ secrets.FLASHPIPE_OAUTH_CLIENTSECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload and deploy every exported flow
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          flows=(integration/flows/*/)
+          if [ ${#flows[@]} -eq 0 ]; then echo "no exported flows yet"; exit 0; fi
+          for dir in "${flows[@]}"; do
+            id=$(basename "$dir")
+            flashpipe update artifact --artifact-id "$id" --package-id NimbusProcurement \
+              --package-name "Nimbus Procurement" --dir-artifact "$dir"
+            flashpipe deploy --artifact-ids "$id"
+          done

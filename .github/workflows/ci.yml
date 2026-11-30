@@ -1,0 +1,21 @@
+name: ci
+on: [push, pull_request]
+permissions: {contents: read}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: shellcheck legacy-itk/bin/aribafiletransfer.sh scripts/*.sh integration/tests/run.sh
+      - run: make venv test
+      - name: End to end with the legacy client
+        run: |
+          make up
+          make legacy-run
+          curl -fsS localhost:8085/_admin/journal | grep -q LegacyITK
+      - name: End to end with the Camel version
+        run: make camel-e2e
+      - if: always()
+        run: make down
