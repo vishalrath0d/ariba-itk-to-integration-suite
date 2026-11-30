@@ -15,6 +15,21 @@ all Python tests passed, `groovy tests: OK`, `camel e2e: all checks passed`,
 
 ## Step by step
 
+### 0. Start, one command at a time
+```bash
+make reset      # clean start (safe on a first run); otherwise old files count as duplicates
+make doctor     # prerequisites
+make env        # create .env with random local passwords
+make venv       # Python test tools
+make up         # Ariba stand-in, SFTP, Prometheus, Grafana
+docker compose ps
+make test       # Python and Groovy tests
+make camel-up   # the new upload flow
+docker compose logs camel | grep Started    # repeat until it prints
+make status     # every line should say UP
+```
+Optional automated check of six behaviours: `make camel-e2e`.
+
 Load the local passwords once per terminal, for the commands below:
 ```bash
 set -a; source .env; set +a
@@ -28,6 +43,7 @@ Verify: four interfaces, each with schedule, owner, impact and migration wave. S
 
 ### 2. A legacy upload
 ```bash
+curl -s -X DELETE localhost:8085/_admin/journal    # empty the upload record
 make legacy-run
 ls legacy-itk/data/incremental-masterdata/OutDir/success legacy-itk/data/incremental-masterdata/logs
 curl -s localhost:8085/_admin/journal | python3 -m json.tool
