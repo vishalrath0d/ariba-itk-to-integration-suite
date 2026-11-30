@@ -11,7 +11,7 @@ jobs:
       FLASHPIPE_OAUTH_CLIENTID: ${{ secrets.FLASHPIPE_OAUTH_CLIENTID }}
       FLASHPIPE_OAUTH_CLIENTSECRET: ${{ secrets.FLASHPIPE_OAUTH_CLIENTSECRET }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Upload and deploy every exported flow
         shell: bash
         run: |
