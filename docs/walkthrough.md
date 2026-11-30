@@ -38,12 +38,12 @@ Verify: `http=200` in the output, a dated folder in `success`, and a journal ent
 ```bash
 python3 tools/generate_data.py --out /tmp/walk --zip --rows 12
 docker compose cp /tmp/walk/BTP.zip sftp:/home/itk/indir/walk.zip
-docker compose logs --tail 5 camel
+docker compose logs camel | grep -E 'UPLOADED|DUPLICATE' | tail -3
 docker compose exec sftp ls /home/itk/indir
 ```
 Verify: `UPLOADED walk.zip`, `indir` is empty, and a journal entry with `"client": "CamelLocal"`.
 
-Run the same two `docker compose cp` and `logs` commands again: `DUPLICATE skipped`.
+Wait about 10 seconds after each copy. Run the same two `docker compose cp` and `logs` commands again: `DUPLICATE skipped`.
 
 ### 4. A permanent error
 ```bash
@@ -60,7 +60,7 @@ Verify: the ZIP and its `.error.txt` are in `logdir`, saying `PERMANENT status=4
 curl -s -X POST 'localhost:8085/_admin/faults?count=4&status=503'
 python3 tools/generate_data.py --out /tmp/walk --zip --rows 14
 docker compose cp /tmp/walk/BTP.zip sftp:/home/itk/indir/outage.zip
-sleep 20; docker compose logs --tail 6 camel
+sleep 20; docker compose logs camel | grep -E 'TRANSIENT, file|UPLOADED outage' | cut -c1-200
 ```
 Verify: a `TRANSIENT ... status=503` line, then `UPLOADED outage.zip` on a later poll.
 
